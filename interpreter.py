@@ -65,9 +65,13 @@ def interpret():
             case ".":
                 print(chr(tape[pointer]), end="")
             case ",":
-                try:
-                    tape[pointer] = int(input(f"Input a number 0-255 for tape cell {pointer}"))
-                except TypeError:
-                    print("Inputting 0 as a default value.")
-                    tape[pointer] = 0
+                inputValue = input()
+                if type(inputValue) == str:
+                    tape[pointer] = ord(inputValue)
+                elif type(inputValue) == int:
+                    tape[pointer] = inputValue % 256
+                else:
+                    print("Input an unexpected value! Aborting.")
+                    exit()
+                    
         programCounter += 1
