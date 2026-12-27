@@ -21,9 +21,8 @@ def compilebf():
         return
     
     #Validate parantheses, prepare jumpDict, refuse compilation on error.
-    openBracketStack = []
-    jumpDict = {}
 
+    openBracketStack = []
     #Generate the table for jump-if-zero instructions.
     for index, value in enumerate(program):
         if value == "[":
@@ -34,11 +33,13 @@ def compilebf():
                 return
             else:
                 matchingIndex = openBracketStack.pop()
-                jumpDict[matchingIndex] = index
-                jumpDict[index] = matchingIndex
+    if openBracketStack:
+        print("Error! There is an unclosed bracket, check your source.")
     
+    openBracketStack = []
     programBinariesList = []
     programCounter = 0
+    compiledCounter = 0
     programLength = len(program) - 1
 
     while programCounter <= programLength:
@@ -46,12 +47,17 @@ def compilebf():
         symbol = program[programCounter]
         if symbol in "+-<>[].,":
             if symbol in "[]":
-                binaryCode = 0x00000000
-                binaryCode = ((OPCODES[symbol] << 29) | jumpDict[programCounter]) & 0xFFFFFFFF
+                binaryCode = (OPCODES[symbol] << 29) & 0xFFFFFFFF
+                if symbol == "[":
+                    openBracketStack.append(compiledCounter)
+                    bracketIndex = compiledCounter
+                else:
+                    bracketIndex = openBracketStack.pop()
+                binaryCode = (OPCODES[symbol] << 29 | bracketIndex) & 0xFFFFFFFF
+                
                 programBinariesList.append(binaryCode)
                 programCounter += 1
             elif symbol in "+-<>.,":
-                binaryCode = 0x00000000
                 symbolCounter = 1
                 while symbolCounter + programCounter <= programLength and symbol == program[programCounter + symbolCounter]:
                     symbolCounter += 1
@@ -60,6 +66,7 @@ def compilebf():
                 programBinariesList.append(binaryCode)
         else:
             programCounter += 1
+        compiledCounter = len(programBinariesList)
     
     finalArray = array.array("I", programBinariesList)
     
