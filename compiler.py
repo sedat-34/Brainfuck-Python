@@ -35,6 +35,7 @@ def compilebf():
                 matchingIndex = openBracketStack.pop()
     if openBracketStack:
         print("Error! There is an unclosed bracket, check your source.")
+        return
     
     openBracketStack = []
     programBinariesList = []
@@ -56,6 +57,7 @@ def compilebf():
                 binaryCode = (OPCODES[symbol] << 29 | bracketIndex) & 0xFFFFFFFF
                 
                 programBinariesList.append(binaryCode)
+                programBinariesList[bracketIndex] = ((OPCODES["["] << 29) | len(programBinariesList)) & 0xFFFFFFFF
                 programCounter += 1
             elif symbol in "+-<>.,":
                 symbolCounter = 1
