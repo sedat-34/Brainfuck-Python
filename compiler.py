@@ -62,4 +62,6 @@ def compilebf():
             programCounter += 1
     
     finalArray = array.array("I", programBinariesList)
-    print(finalArray)
+    
+    with open (f"{programname}.bfb", "wb") as f:
+        finalArray.tofile(f)
