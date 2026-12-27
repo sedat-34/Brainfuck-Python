@@ -2,7 +2,7 @@ def interpret():
     #Live interpreter. Noticably slower than running a compiled program.
     #Or maybe not, considering that the binaries will be run through python too.
 
-    programname = input("Please input the full filename of your Brainfuck script.")
+    programname = input("Please input the full filename of your Brainfuck script.\n")
     program = ""
 
     with open(programname, "r") as f:
