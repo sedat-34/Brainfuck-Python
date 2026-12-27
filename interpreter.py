@@ -67,11 +67,11 @@ def interpret():
             case ",":
                 inputValue = input()
                 if type(inputValue) == str:
-                    tape[pointer] = ord(inputValue)
+                    tape[pointer] = ord(inputValue[0])
                 elif type(inputValue) == int:
                     tape[pointer] = inputValue % 256
                 else:
                     print("Input an unexpected value! Aborting.")
                     exit()
-                    
+
         programCounter += 1

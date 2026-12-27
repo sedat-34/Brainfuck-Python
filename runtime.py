@@ -53,4 +53,12 @@ def runbinary():
                     print(chr(tape[pointer]))
                 programCounter += 1
             case 7:
-                print("Input not implemented for testing purposes.")
+                inputValue = input()
+                if type(inputValue) == str:
+                    tape[pointer] = ord(inputValue[0])
+                elif type(inputValue) == int:
+                    tape[pointer] = inputValue % 256
+                else:
+                    print("Input an unexpected value! Aborting.")
+                    exit()
+                programCounter += 1
