@@ -5,7 +5,7 @@ from compiler import compilebf
 from runtime import runbinary
 
 while True:
-    action = input("Choose one of the following:\ninterpreter\nexit\ncompiler\nrunbinary").lower()
+    action = input("Choose one of the following:\ninterpreter\ncompiler\nrunbinary\nexit\n").lower()
 
     match action:
         case "interpreter":
