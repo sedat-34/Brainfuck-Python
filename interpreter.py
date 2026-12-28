@@ -1,3 +1,4 @@
+from sys import stdin, stdout
 def interpret():
     #Live interpreter. Noticably slower than running a compiled program.
     #Or maybe not, considering that the binaries will be run through python too.
@@ -63,15 +64,13 @@ def interpret():
                 if tape[pointer] != 0:
                     programCounter = jumpDict[programCounter]
             case ".":
-                print(chr(tape[pointer]), end="")
+                stdout.buffer.write(bytes([tape[pointer]]))
+                stdout.buffer.flush()
             case ",":
-                inputValue = input()
-                if type(inputValue) == str:
-                    tape[pointer] = ord(inputValue[0])
-                elif type(inputValue) == int:
-                    tape[pointer] = inputValue % 256
+                data = stdin.buffer.read(1)
+                if data:
+                    tape[pointer] = data[0]
                 else:
-                    print("Input an unexpected value! Aborting.")
-                    exit()
+                    tape[pointer] = 0
 
         programCounter += 1

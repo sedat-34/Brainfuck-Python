@@ -1,6 +1,6 @@
 import array
 import os
-from sys import exit
+from sys import exit, stdin, stdout
 
 def runbinary():
     programname = input("Please input the full filename of your Brainfuck binary.\n")
@@ -49,16 +49,14 @@ def runbinary():
                 else:
                     programCounter += 1
             case 6:
-                for i in range(operand):
-                    print(chr(tape[pointer]))
+                stdout.buffer.write(bytes([tape[pointer]]) * operand)
+                stdout.buffer.flush()
                 programCounter += 1
             case 7:
-                inputValue = input()
-                if type(inputValue) == str:
-                    tape[pointer] = ord(inputValue[0])
-                elif type(inputValue) == int:
-                    tape[pointer] = inputValue % 256
-                else:
-                    print("Input an unexpected value! Aborting.")
-                    exit()
+                for i in range(operand):
+                    data = stdin.buffer.read(1)
+                    if data:
+                        tape[pointer] = data[0]
+                    else:
+                        tape[pointer] = 0
                 programCounter += 1
